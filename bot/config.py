@@ -24,6 +24,13 @@ class Config:
     tz: str
     gemini_api_key: str | None
     gemini_model: str
+    navidrome_url: str
+    navidrome_username: str
+    navidrome_password: str | None
+    navidrome_library: str
+    music_lookback_days: int
+    music_job_time: str
+    music_preview_playlist: str
 
     @classmethod
     def from_env(cls) -> "Config":
@@ -55,6 +62,13 @@ class Config:
             tz=os.environ.get("TZ", "Europe/Madrid"),
             gemini_api_key=os.environ.get("GEMINI_API_KEY") or None,
             gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"),
+            navidrome_url=os.environ.get("NAVIDROME_URL", "http://192.168.1.133:4533"),
+            navidrome_username=os.environ.get("NAVIDROME_USERNAME", "music"),
+            navidrome_password=os.environ.get("NAVIDROME_PASSWORD") or None,
+            navidrome_library=os.environ.get("NAVIDROME_LIBRARY", "temp"),
+            music_lookback_days=int(os.environ.get("MUSIC_LOOKBACK_DAYS", "7")),
+            music_job_time=os.environ.get("MUSIC_JOB_TIME", "21:00"),
+            music_preview_playlist=os.environ.get("MUSIC_PREVIEW_PLAYLIST", "Novedades temp (prueba)"),
         )
 
 

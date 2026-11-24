@@ -8,6 +8,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 from .config import config
 from .db import get_connection
 from .handlers import register_handlers
+from .handlers.music import schedule_music_job
 from .handlers.planning import schedule_weekly_job
 from .seed_dishes import seed_if_empty
 
@@ -21,7 +22,8 @@ logger = logging.getLogger(__name__)
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         "Hola, soy tu bot de comidas. Usa /addplato o /addplatourl para dar de alta platos, "
-        "/listaplatos para ver el catálogo, y /planificar cuando quieras organizar la semana."
+        "/listaplatos para ver el catálogo, /planificar cuando quieras organizar la semana, "
+        "y /discos para elegir música de temp para el próximo turno."
     )
 
 
@@ -41,6 +43,7 @@ def main() -> None:
     application.add_handler(CommandHandler("start", start))
     register_handlers(application)
     schedule_weekly_job(application)
+    schedule_music_job(application)
 
     logger.info(
         "Bot arrancado. Job semanal: %s %s (%s)",

@@ -61,6 +61,27 @@ CREATE TABLE IF NOT EXISTS batch_leftovers (
     consumed              INTEGER NOT NULL DEFAULT 0,
     created_at            TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS music_offers (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    target_date      TEXT NOT NULL,
+    shift_type       TEXT,
+    status           TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done','superseded','cancelled')),
+    playlist_name    TEXT,
+    created_at       TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS music_offer_albums (
+    offer_id         INTEGER NOT NULL REFERENCES music_offers(id),
+    idx              INTEGER NOT NULL,
+    album_id         TEXT NOT NULL,
+    artist           TEXT NOT NULL,
+    album            TEXT NOT NULL,
+    label            TEXT NOT NULL DEFAULT '',
+    genre            TEXT NOT NULL DEFAULT '',
+    selected         INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (offer_id, idx)
+);
 """
 
 
