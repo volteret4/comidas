@@ -96,4 +96,4 @@ Asegúrate de tener al menos algunos platos etiquetados `tupper` y `rapido` (par
   ```
   `RADICALE_SSL_VERIFY=false` desactiva la verificación por completo — solo como último recurso, ya que expone la contraseña de Radicale a un posible ataque de intermediario.
 - **`/addplatourl` falla**: comprueba que `GEMINI_API_KEY` está rellena en `.env` y que el enlace es accesible públicamente (sin login).
-- **`/tarea` o la tarea automática fallan**: comprueba que existe en Radicale un calendario/lista de tareas con el nombre exacto de `RADICALE_TASKS_CALENDAR_NAME` (por defecto `Tareas`) y que admite componentes `VTODO`.
+- **`/tarea` o la tarea automática fallan**: comprueba que existe en Radicale un calendario/lista de tareas con el nombre exacto o el identificador (último tramo de su URL) de `RADICALE_TASKS_CALENDAR_NAME` (por defecto `Tareas`; en `docker-compose.yml` van fijados por identificador) y que admite componentes `VTODO`.

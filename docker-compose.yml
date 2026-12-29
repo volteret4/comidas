@@ -3,5 +3,9 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
+    # Por identificador: así da igual cómo se llamen en Radicale
+    environment:
+      RADICALE_CALENDAR_NAME: 987a0de8-661b-c19d-41c1-4bd065bc29e0  # Turnos
+      RADICALE_TASKS_CALENDAR_NAME: 7c44de6e-69ac-8496-f46d-d6753c9eab1f  # Tareas
     volumes:
       - ./data:/app/data

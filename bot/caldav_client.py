@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta
 
 import caldav
 
+from .calendarios import abrir
 from .config import config
 
 logger = logging.getLogger(__name__)
@@ -27,7 +28,7 @@ def fetch_shifts(start: date, end: date) -> dict[date, str]:
         ssl_verify_cert=config.radicale_ssl_verify,
     )
     principal = client.principal()
-    calendar = principal.calendar(name=config.radicale_calendar_name)
+    calendar = abrir(principal, config.radicale_calendar_name)
 
     # el rango de date_search es exclusivo en el extremo final para búsquedas de día completo
     events = calendar.date_search(start=start, end=end + timedelta(days=1))

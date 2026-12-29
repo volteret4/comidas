@@ -5,6 +5,7 @@ from datetime import date
 
 import caldav
 
+from .calendarios import abrir
 from .config import config
 
 logger = logging.getLogger(__name__)
@@ -20,7 +21,7 @@ def push_shopping_list_task(week_start: date, shopping_text: str) -> None:
         ssl_verify_cert=config.radicale_ssl_verify,
     )
     principal = client.principal()
-    calendar = principal.calendar(name=config.radicale_tasks_calendar_name)
+    calendar = abrir(principal, config.radicale_tasks_calendar_name)
 
     summary = f"Compra semana del {week_start.strftime('%d/%m')}"
 

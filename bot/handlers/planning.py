@@ -168,10 +168,10 @@ async def push_task_and_notify(context: ContextTypes.DEFAULT_TYPE, chat_id: int,
         logger.exception("Fallo al añadir la tarea al calendario %s", config.radicale_tasks_calendar_name)
         await context.bot.send_message(
             chat_id,
-            f"⚠️ No he podido añadir la tarea al calendario \"{config.radicale_tasks_calendar_name}\".",
+            "⚠️ No he podido añadir la tarea al calendario de tareas.",
         )
         return
-    await context.bot.send_message(chat_id, f'📋 Tarea añadida a tu calendario "{config.radicale_tasks_calendar_name}".')
+    await context.bot.send_message(chat_id, "📋 Tarea añadida a tu calendario de tareas.")
 
 
 def register(application: Application) -> None:
