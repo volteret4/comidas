@@ -2,6 +2,8 @@
 
 Bot de Telegram para planificar comidas y cenas de la semana según tu calendario de turnos, y generar la lista de la compra.
 
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/comidas/)
+
 ## Cómo funciona
 
 Lee el calendario `Turnos` de tu servidor Radicale. Cada día trabajado tiene un evento con el turno codificado como `MT` (7-22), `M` (7-15) o `T` (15-22); los días sin evento se consideran libres. Según el turno, cada comida/cena de ese día exige un plato `tupper` (para llevar) o `rapido` (rápido de preparar), o no exige nada.
@@ -11,6 +13,18 @@ Para cada una de las 14 franjas de la semana (comida/cena × 7 días) el bot te 
 Al terminar, manda la lista de la compra agrupada por tanda de cocina, y la añade también como tarea (con la lista dentro) en tu calendario `Tareas` de Radicale.
 
 El catálogo viene sembrado con 8 recetas de ejemplo (Thermomix, Airfryer y fuego normal) para que no arranques con la lista vacía; bórralas o edítalas con `/borrarplato` / `/editplato` cuando quieras.
+
+## Instalación
+
+```bash
+git clone https://github.com/volteret4/comidas.git && cd comidas && cp .env.example .env
+```
+
+Sigue los pasos 1 a 6: necesitas un bot de Telegram y un servidor Radicale.
+
+## Uso
+
+Escribe `/planificar` al bot y elige un plato para cada comida; al terminar te manda la lista de la compra. Todas las órdenes están en los pasos [7](#7-revisarampliar-el-catálogo) y [8](#8-planificar).
 
 ## 1. Prerequisitos
 
